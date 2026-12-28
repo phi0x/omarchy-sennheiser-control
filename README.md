@@ -262,3 +262,30 @@ their own licenses and redistribution rights.
 including for equipment damage, data loss and downtime, to the maximum extent
 permitted by applicable law. See the license for the full terms and mandatory-law
 exceptions.
+
+## Optional Smart Resume for HDB 630
+
+With Smart Pause enabled on the headphones, Omarchy can treat both the
+Bluetooth Pause and Play keys as toggles. Lifting a cup can then start
+a video that was already paused.
+
+For a direct Bluetooth connection, check the keyboard name with
+`hyprctl devices` and adapt `examples/smart-resume.lua` if needed.
+To opt in, copy the example into your Hyprland Lua configuration after
+Omarchy's media bindings, then run `hyprctl reload`. The example replaces
+the two unmodified media bindings, retaining Omarchy's play/pause toggle
+for other devices. Review it first if you have custom bindings. Remove
+the example and reload to restore your previous behavior.
+
+Only a headset Pause with exactly one playing, pausable MPRIS player
+arms a resume. A headset Play can resume that same paused track once
+within five minutes. A manual restart, track change or player removal
+cancels it. If another player is playing, resume is skipped. Manual
+headset Play uses the same key as wear detection, so it cannot start
+an already paused track. Use the keyboard or player controls for that.
+This requires separate Play and Pause events and does not assume that
+the BTD 700 exposes them.
+
+Check with `omarchy-shell sennheiserResume status` (idle or armed).
+Run the guard tests with
+`QT_QPA_PLATFORM=offscreen /usr/lib/qt6/bin/qmltestrunner -input tests`.
