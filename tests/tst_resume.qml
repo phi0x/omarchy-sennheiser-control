@@ -21,7 +21,10 @@ TestCase {
   Player { id: b }
   ResumeGuard { id: guard; players: []; pausedState: 2; stoppedState: 0 }
 
+  SignalSpy { id: feedback; target: guard; signalName: "playbackRequested" }
+
   function init() {
+    feedback.clear()
     guard.clear()
     guard.players = [a, b]
     a.trackTitle = "First"
@@ -30,6 +33,17 @@ TestCase {
     b.pause()
   }
 
+  function test_feedback() {
+    guard.pause()
+    guard.pause()
+    guard.resume()
+    guard.resume()
+    compare(feedback.count, 2)
+    compare(feedback.signalArguments[0][0], "pause")
+    compare(feedback.signalArguments[0][1], a)
+    compare(feedback.signalArguments[1][0], "play")
+    compare(feedback.signalArguments[1][1], a)
+  }
   function test_resumeOnce() {
     guard.pause()
     verify(!a.isPlaying)
@@ -44,6 +58,7 @@ TestCase {
     a.pause()
     guard.pause()
     guard.resume()
+    compare(feedback.count, 0)
     verify(!a.isPlaying && !b.isPlaying)
   }
   function test_changedTrack() {

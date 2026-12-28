@@ -8,6 +8,8 @@ Item {
   property var pending: null
   property string track: ""
 
+  signal playbackRequested(string action, var player)
+
   function fingerprint(player) {
     const metadata = player.metadata || {}
     return JSON.stringify([metadata["mpris:trackid"], metadata["xesam:url"],
@@ -29,6 +31,7 @@ Item {
     pending = player
     expiry.restart()
     player.pause()
+    playbackRequested("pause", player)
     return "pause requested"
   }
 
@@ -40,6 +43,7 @@ Item {
         player.playbackState !== pausedState || fingerprint(player) !== expected ||
         players.some(p => p && p.isPlaying)) return "ignored"
     player.play()
+    playbackRequested("play", player)
     return "play requested"
   }
 
