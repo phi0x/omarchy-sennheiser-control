@@ -20,7 +20,7 @@ if plugin.is_symlink():
 elif plugin.exists() and plugin.resolve() != source and not (plugin / '.sennheiser-managed').exists():
     raise SystemExit(f'{plugin} already exists; not overwriting')
 plugin.mkdir(exist_ok=True)
-for name in ([] if plugin.resolve() == source else ['Widget.qml', 'HelpCard.qml', 'Section.qml', 'HelpData.js', 'UiRules.js', 'manifest.json', 'backend', 'native', 'licenses', 'THIRD_PARTY.md']):
+for name in ([] if plugin.resolve() == source else ['Widget.qml', 'SmartResume.qml', 'ResumeGuard.qml', 'examples', 'LICENSE.md', 'HelpCard.qml', 'Section.qml', 'HelpData.js', 'UiRules.js', 'manifest.json', 'backend', 'native', 'licenses', 'THIRD_PARTY.md']):
     item = source / name
     if not item.exists():
         continue
