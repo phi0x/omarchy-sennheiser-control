@@ -6,9 +6,12 @@
   "author": "phi0x",
   "description": "BTD 700 and HDB 630 controls",
   "kinds": [
-    "bar-widget"
+    "bar-widget",
+    "service"
   ],
+  "keepLoaded": true,
   "entryPoints": {
+    "service": "SmartResume.qml",
     "barWidget": "Widget.qml"
   },
   "barWidget": {

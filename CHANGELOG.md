@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Added optional HDB 630 Smart Resume for Hyprland Lua and MPRIS (luckycold).
+
 ## 0.1.2
 
 - Move plugin and firmware metadata checks out of the shared hardware worker.
